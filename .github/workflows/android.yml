@@ -5,9 +5,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,27 +17,12 @@ jobs:
           java-version: '17'
 
       - name: Build debug APK
+        working-directory: android
         run: |
-          set -o pipefail
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME" || true
-          ls "$ANDROID_HOME/platforms" || true
-          ls "$ANDROID_HOME/build-tools" || true
-          (cd android && chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon) 2>&1 | tee /tmp/build.log
-
-      - name: Save the build log on failure
-        if: failure()
-        run: |
-          mkdir -p ci
-          { echo "run ${GITHUB_RUN_ID}"; echo; tail -c 6000 /tmp/build.log; } > ci/build-log.txt
-          git config user.email "actions@github.com"
-          git config user.name "github-actions"
-          git add ci/build-log.txt
-          git commit -m "ci: capture Android build log [skip ci]" || true
-          git push || true
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
-        if: success()
         with:
           name: hell-fit-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
