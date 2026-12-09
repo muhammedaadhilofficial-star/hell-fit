@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Product photos are public to read and can be written only by the owner
+// account. Replace owner@example.com with the same email you use in
+// firestore.rules BEFORE you deploy these rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /products/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in ['owner@example.com']
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

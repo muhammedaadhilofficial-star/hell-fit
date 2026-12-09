@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Customers may create one order at a time for themselves and read only their
+// own orders. The owner email below can read every order, so the admin panel
+// can add an order view later.
+//
+// Replace owner@example.com with the store owner's Firebase account email
+// BEFORE you deploy these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.token.email in ['owner@example.com'];
+    }
+
+    function validOrder(data) {
+      return data.uid == request.auth.uid
+        && data.status == 'pending'
+        && data.email is string && data.email.size() < 200
+        && data.currency is string && data.currency.size() == 3
+        && data.reference is string && data.reference.size() < 20
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal < 1000000
+        && data.shipping is number && data.shipping >= 0 && data.shipping < 10000
+        && data.total is number && data.total >= 0 && data.total < 1000000
+        && data.itemCount is int && data.itemCount > 0 && data.itemCount <= 9900
+        && data.lines is list && data.lines.size() > 0 && data.lines.size() <= 100
+        && data.createdAt == request.time;
+    }
+
+    match /orders/{orderId} {
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isOwner());
+      allow create: if request.auth != null && validOrder(request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}

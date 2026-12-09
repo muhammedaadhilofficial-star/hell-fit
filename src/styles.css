@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/anton';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-anton: 'Anton', 'Arial Narrow', Impact, sans-serif;
+
+  --color-bg: #0a0908;
+  --color-surface: rgb(255 255 255 / 0.055);
+  --color-surface-2: rgb(255 255 255 / 0.1);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+  --color-fg: #f4efe6;
+  --color-muted: #b0a79a;
+  --color-faint: #7d7367;
+  --color-accent: #ff4a1c;
+  --color-accent-soft: rgb(255 74 28 / 0.14);
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-image: 18px;
+  --radius-dialog: 26px;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 26px 60px -30px rgb(0 0 0 / 0.9);
+  --shadow-drawer: 0 0 0 1px rgb(255 255 255 / 0.08), -30px 0 90px -30px rgb(0 0 0 / 0.9);
+
+  /* Liquid glass: one highlight, one tint, one hairline. */
+  --glass-highlight: rgb(255 255 255 / 0.22);
+  --glass-tint: rgb(255 255 255 / 0.06);
+  --glass-hairline: rgb(255 255 255 / 0.12);
+  --glass-blur: 22px;
+
+  --animate-marquee: marquee 36s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(120vw 85vh at 12% -12%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 62%),
+      radial-gradient(90vw 70vh at 104% 6%, color-mix(in srgb, #6f8dff 14%, transparent), transparent 64%),
+      radial-gradient(110vw 85vh at 50% 108%, color-mix(in srgb, #ffb184 10%, transparent), transparent 70%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+  img {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Poster type: Anton is condensed and reads as caps, so headings go loud. */
+@utility font-display {
+  font-family: var(--font-anton);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Product imagery sits on a charcoal that matches the photos, so the frame
+   disappears and the garment floats. */
+@utility image-frame {
+  position: relative;
+  background: #15120f;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+/* ---------------------------------------------------------------- glass */
+
+.glass,
+.glass-card,
+.glass-bar,
+.glass-panel,
+.glass-field,
+.glass-chip {
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-hairline);
+}
+
+/* Every glass surface catches light on its top edge and falls off at the base. */
+.glass {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.035) 46%, rgb(255 255 255 / 0.018));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    var(--shadow-soft);
+}
+
+.glass-card {
+  background:
+    linear-gradient(158deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.03) 55%, rgb(255 255 255 / 0.015));
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(255 255 255 / 0.035),
+    0 24px 70px -34px rgb(0 0 0 / 0.95);
+}
+
+.glass-bar {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 12px 40px -22px rgb(0 0 0 / 0.9);
+  --glass-blur: 26px;
+}
+
+/* Dialogs, drawer sheets and menus: denser so text stays legible. */
+.glass-panel {
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 0.11), rgb(18 17 16 / 0.86) 38%, rgb(12 11 10 / 0.94));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    0 40px 90px -40px rgb(0 0 0 / 0.98);
+  --glass-blur: 28px;
+}
+
+.glass-field {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+  border-color: var(--glass-hairline);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.2);
+  --glass-blur: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.glass-field::placeholder {
+  color: var(--color-faint);
+}
+.glass-field:focus,
+.glass-field:focus-visible {
+  border-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  outline: none;
+}
+
+.glass-chip {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  --glass-blur: 12px;
+}
+
+.glass-btn {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.035));
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-hairline);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 26px -18px rgb(0 0 0 / 0.9);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.glass-btn:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.06));
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 80%, white), var(--color-accent));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 -1px 0 rgb(0 0 0 / 0.18),
+    0 16px 36px -18px color-mix(in srgb, var(--color-accent) 92%, transparent);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-primary:active {
+  filter: brightness(0.97);
+}
+
+/* A soft specular sweep across large glass panes, kept very subtle. */
+.glass-sheen {
+  position: relative;
+  isolation: isolate;
+}
+.glass-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.16), transparent 32%, transparent 68%, rgb(255 255 255 / 0.05));
+  opacity: 0.55;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: -1;
+}

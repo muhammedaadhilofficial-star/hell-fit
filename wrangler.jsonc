@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "store",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-29",
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  // Local D1 for dev server content. On Freebuff Sites the deployed DB binding
+  // is injected at deploy time; this id only names the local sqlite file.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hell-fit-content",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "observability": { "enabled": true }
+}
